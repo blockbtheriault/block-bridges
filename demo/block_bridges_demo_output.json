@@ -1,0 +1,743 @@
+{
+  "user_activity": {
+    "user_id": "demo_user_001",
+    "home_city": "San Francisco, CA",
+    "home_neighborhood": "Hayes Valley / SoMa",
+    "frequent_merchants": [
+      {
+        "name": "Papito Hayes",
+        "category": "Restaurant",
+        "cuisine": "Mexican",
+        "visit_frequency": "2x/week",
+        "avg_spend": 18.5,
+        "favorite_items": [
+          "Carnitas Tacos",
+          "Guacamole",
+          "Margarita"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "casual",
+          "neighborhood-favorite",
+          "latin-cuisine",
+          "craft-cocktails"
+        ],
+        "menu_highlights": {
+          "tacos": {
+            "carnitas": 5,
+            "pastor": 7,
+            "carne_asada": 7,
+            "shrimp": 7
+          },
+          "apps": {
+            "guacamole": 12,
+            "esquite": 11,
+            "queso_fundido": 12
+          },
+          "drinks": {
+            "margarita": 10,
+            "jalapeno_margarita": 11,
+            "michelada": 9
+          },
+          "mains": {
+            "enchiladas_mole": 23,
+            "fajitas_chicken": 23
+          },
+          "desserts": {
+            "churro_sundae": 14,
+            "flan": 9
+          }
+        }
+      },
+      {
+        "name": "Cafe Creme (simulated SF location)",
+        "category": "Cafe",
+        "cuisine": "French Cafe / Crepes",
+        "visit_frequency": "3x/week",
+        "avg_spend": 12.0,
+        "favorite_items": [
+          "Latte",
+          "Ham Croissant",
+          "Madame Crepe"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "morning-ritual",
+          "cafe-culture",
+          "european-inspired",
+          "specialty-coffee"
+        ],
+        "menu_highlights": {
+          "coffee": {
+            "latte": 5.75,
+            "americano": 4.25,
+            "cold_brew": 5.5,
+            "espresso": 3.5
+          },
+          "specialty": {
+            "matcha_latte": 6.5,
+            "dirty_chai": 6.5,
+            "mocha": 6.25
+          },
+          "crepes_savory": {
+            "madame": 14.5,
+            "monsieur": 13.5,
+            "tuscany": 14.5
+          },
+          "crepes_sweet": {
+            "florence": 13.5,
+            "nottingham": 12.5
+          },
+          "pastries": {
+            "croissant": 4.75,
+            "muffin": 4.5,
+            "scone": 4.5
+          }
+        }
+      },
+      {
+        "name": "Broken Rice (simulated SF location)",
+        "category": "Restaurant",
+        "cuisine": "Vietnamese",
+        "visit_frequency": "1x/week",
+        "avg_spend": 22.0,
+        "favorite_items": [
+          "Saigon Street BBQ Bowl",
+          "Viet Eggrolls",
+          "Iced Viet Coffee"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "asian-fusion",
+          "street-food-inspired",
+          "bold-flavors",
+          "quick-lunch"
+        ],
+        "menu_highlights": {
+          "bowls": {
+            "saigon_street_bbq": 17,
+            "ginger_soy_chicken": 18
+          },
+          "apps": {
+            "broken_tots": 9,
+            "viet_eggrolls": 8,
+            "vegan_eggrolls": 8
+          },
+          "noodles": {
+            "vegan_vermicelli": 17
+          },
+          "drinks": {
+            "iced_viet_coffee": 4.5,
+            "mexican_coke": 4
+          },
+          "desserts": {
+            "cream_puffs": 5,
+            "fresh_cookies": 3
+          }
+        }
+      },
+      {
+        "name": "Green Apple Books",
+        "category": "Bookstore",
+        "cuisine": null,
+        "visit_frequency": "2x/month",
+        "avg_spend": 32.0,
+        "favorite_items": [
+          "Fiction",
+          "Staff Picks",
+          "Used Books"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "independent",
+          "curated",
+          "literary",
+          "browsing",
+          "neighborhood-institution"
+        ]
+      },
+      {
+        "name": "Rare Device",
+        "category": "Gift Shop / Design",
+        "cuisine": null,
+        "visit_frequency": "1x/month",
+        "avg_spend": 45.0,
+        "favorite_items": [
+          "Ceramics",
+          "Jewelry",
+          "Art Prints"
+        ],
+        "price_tier": "$$$",
+        "vibe_tags": [
+          "local-makers",
+          "design-forward",
+          "handmade",
+          "gift-shopping",
+          "curated"
+        ]
+      },
+      {
+        "name": "Heart of the City Farmers Market",
+        "category": "Farmers Market",
+        "cuisine": null,
+        "visit_frequency": "1x/week",
+        "avg_spend": 28.0,
+        "favorite_items": [
+          "Seasonal Produce",
+          "Artisan Bread",
+          "Fresh Flowers"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "farm-to-table",
+          "local-producers",
+          "outdoor",
+          "weekend-ritual",
+          "community"
+        ]
+      },
+      {
+        "name": "Wasteland",
+        "category": "Clothing / Vintage",
+        "cuisine": null,
+        "visit_frequency": "1x/month",
+        "avg_spend": 55.0,
+        "favorite_items": [
+          "Vintage Denim",
+          "Leather Jackets",
+          "Band Tees"
+        ],
+        "price_tier": "$$",
+        "vibe_tags": [
+          "vintage",
+          "thrift",
+          "eclectic-style",
+          "sustainable-fashion",
+          "treasure-hunting"
+        ]
+      }
+    ]
+  },
+  "taste_profile": {
+    "user_id": "demo_user_001",
+    "generated_at": "2026-02-23T10:27:56.678913",
+    "home_base": {
+      "city": "San Francisco, CA",
+      "neighborhood": "Hayes Valley / SoMa"
+    },
+    "food_preferences": {
+      "cuisines": [
+        "Mexican/Latin",
+        "Vietnamese/Asian",
+        "French/European Cafe"
+      ],
+      "flavor_profile": [
+        "bold",
+        "savory",
+        "spicy",
+        "umami"
+      ],
+      "dietary_signals": [
+        "meat-forward",
+        "open-to-vegan-options"
+      ]
+    },
+    "retail_preferences": {
+      "categories": [
+        "Independent Bookstores",
+        "Design/Gift Shops",
+        "Farmers Markets",
+        "Vintage Clothing"
+      ],
+      "shopping_style": [
+        "curated-over-mass",
+        "local-makers",
+        "treasure-hunting",
+        "sustainable"
+      ],
+      "afterpay_signals": [
+        "mid-range-fashion",
+        "home-goods",
+        "artisan-gifts"
+      ]
+    },
+    "spending_patterns": {
+      "avg_per_visit_food": 17.5,
+      "avg_per_visit_retail": 40.0,
+      "price_sensitivity": "moderate",
+      "preferred_price_range_food": {
+        "min": 8,
+        "max": 25
+      },
+      "preferred_price_range_retail": {
+        "min": 15,
+        "max": 75
+      },
+      "tip_pattern": "generous"
+    },
+    "behavior_patterns": {
+      "visit_frequency": "daily",
+      "peak_times": [
+        "morning (coffee)",
+        "lunch",
+        "dinner weekends",
+        "saturday markets",
+        "sunday browsing"
+      ],
+      "ordering_style": "adventurous",
+      "group_size_signal": "solo + small groups (2-4)"
+    },
+    "vibe_preferences": {
+      "atmosphere": [
+        "casual",
+        "neighborhood-local",
+        "authentic",
+        "independent"
+      ],
+      "anti_preferences": [
+        "tourist-heavy",
+        "chain",
+        "fine-dining",
+        "big-box-retail"
+      ],
+      "values": [
+        "supports-local",
+        "quality-ingredients",
+        "cultural-authenticity",
+        "handmade-over-manufactured"
+      ]
+    },
+    "bridge_signals": {
+      "cuisine_diversity_score": 0.85,
+      "retail_diversity_score": 0.8,
+      "price_consistency_score": 0.72,
+      "loyalty_score": 0.9,
+      "exploration_score": 0.78,
+      "overall_bridgeability": 0.81
+    }
+  },
+  "destination_bridges": [
+    {
+      "name": "Broken Rice",
+      "category": "\ud83c\udf5c Restaurant",
+      "address": "1906 E Cesar Chavez St, Austin",
+      "description": "Vietnamese street food \u2014 bowls, eggrolls, iced Viet coffee",
+      "match_score": 0.95,
+      "match_reasons": [
+        "Nearly identical to your SF Vietnamese spot \u2014 same cuisine, same price tier",
+        "Has your favorite: Saigon Street BBQ Bowl and Iced Viet Coffee",
+        "Street-food-inspired vibe matches your taste DNA"
+      ],
+      "bridge_message": "\ud83c\udf09 You love Vietnamese street food bowls at home \u2014 Broken Rice in Austin is basically your SF spot's Texas cousin. Same bold flavors, same casual vibe, same price point."
+    },
+    {
+      "name": "Caf\u00e9 Cr\u00e8me",
+      "category": "\u2615 Cafe",
+      "address": "710 W Cesar Chavez St, Austin",
+      "description": "French-inspired cafe \u2014 crepes, specialty coffee, pastries",
+      "match_score": 0.92,
+      "match_reasons": [
+        "European-style cafe culture \u2014 matches your morning ritual pattern",
+        "Same crepe-forward menu with savory + sweet options",
+        "Has a 'Saigon' crepe that bridges your Vietnamese + French preferences!"
+      ],
+      "bridge_message": "\ud83c\udf09 Your morning cafe ritual doesn't have to stop in Austin. Caf\u00e9 Cr\u00e8me has the same European cafe energy \u2014 and their Saigon crepe is a perfect fusion of your two favorite cuisines."
+    },
+    {
+      "name": "OneTaco @ 6th St.",
+      "category": "\ud83c\udf2e Restaurant",
+      "address": "520 W 6th St, Austin",
+      "description": "Authentic street-style tacos",
+      "match_score": 0.88,
+      "match_reasons": [
+        "Taco-forward menu matches your Papito Hayes habit",
+        "Authentic street-style \u2014 not tourist Mexican",
+        "Price point aligns with your $$ preference"
+      ],
+      "bridge_message": "\ud83c\udf09 You hit Papito Hayes twice a week for tacos \u2014 OneTaco has that same authentic street taco energy. Your carnitas craving is covered."
+    },
+    {
+      "name": "El Xolo Tacos",
+      "category": "\ud83c\udf2e Restaurant",
+      "address": "1901 E. MLK Jr. Blvd, Austin",
+      "description": "Creative Mexican street food",
+      "match_score": 0.84,
+      "match_reasons": [
+        "Creative Mexican street food \u2014 matches your adventurous ordering style",
+        "Neighborhood-local vibe, not a chain"
+      ],
+      "bridge_message": "\ud83c\udf09 Your exploration score is high \u2014 El Xolo puts a creative spin on the Mexican street food you already love. Think of it as Papito's adventurous cousin."
+    },
+    {
+      "name": "BookPeople",
+      "category": "\ud83d\udcda Bookstore",
+      "address": "603 N Lamar Blvd, Austin",
+      "description": "Texas' largest independent bookstore \u2014 staff picks, author events, curated sections",
+      "match_score": 0.93,
+      "match_reasons": [
+        "Independent bookstore with same curated, staff-pick energy as Green Apple Books",
+        "Neighborhood institution \u2014 been here since 1970",
+        "Hosts author events and has a killer used section",
+        "Your 'literary + browsing + neighborhood-institution' tags are a direct match"
+      ],
+      "bridge_message": "\ud83c\udf09 You spend $32/visit at Green Apple Books browsing staff picks \u2014 BookPeople is Austin's version. Same independent spirit, same curated shelves, same 'lose an hour browsing' energy."
+    },
+    {
+      "name": "SFC Farmers' Market at Sunset Valley",
+      "category": "\ud83e\udd6c Farmers Market",
+      "address": "Sunset Valley, Austin",
+      "description": "Weekly farmers market \u2014 local produce, artisan bread, flowers, live music",
+      "match_score": 0.91,
+      "match_reasons": [
+        "Weekly farmers market matching your Saturday ritual at Heart of the City",
+        "Local producers, seasonal produce, artisan bread \u2014 same categories you buy",
+        "Outdoor community vibe with live music (Austin twist!)",
+        "Your 'farm-to-table + weekend-ritual + community' tags align perfectly"
+      ],
+      "bridge_message": "\ud83c\udf09 Your Saturday morning farmers market ritual doesn't stop when you travel. SFC Sunset Valley has the same local-producer energy \u2014 plus live music, because Austin."
+    },
+    {
+      "name": "Parts & Labour",
+      "category": "\ud83c\udfa8 Gift Shop / Design",
+      "address": "South Congress Ave, Austin",
+      "description": "Curated design shop \u2014 local makers, ceramics, jewelry, art prints, home goods",
+      "match_score": 0.87,
+      "match_reasons": [
+        "Same curated local-maker energy as Rare Device",
+        "Ceramics, jewelry, art prints \u2014 your exact purchase categories",
+        "Design-forward independent shop, not a chain",
+        "Your 'local-makers + design-forward + handmade' tags match"
+      ],
+      "bridge_message": "\ud83c\udf09 You love Rare Device for handmade ceramics and art prints \u2014 Parts & Labour on South Congress is the Austin equivalent. Same curated, local-maker aesthetic."
+    },
+    {
+      "name": "Blue Velvet",
+      "category": "\ud83d\udc57 Clothing / Vintage",
+      "address": "2102 S Lamar Blvd, Austin",
+      "description": "Vintage clothing \u2014 curated denim, leather, band tees, eclectic finds",
+      "match_score": 0.86,
+      "match_reasons": [
+        "Vintage clothing matching your Wasteland habit",
+        "Curated denim and leather \u2014 your exact favorite categories",
+        "Treasure-hunting vibe, sustainable fashion ethos",
+        "Your 'vintage + eclectic-style + treasure-hunting' tags are a direct hit"
+      ],
+      "bridge_message": "\ud83c\udf09 Your Wasteland treasure-hunting instinct will love Blue Velvet \u2014 same curated vintage energy, same thrill of finding the perfect leather jacket, but with Austin's own eclectic twist."
+    },
+    {
+      "name": "Blue Apsara",
+      "category": "\ud83c\udf5c Restaurant",
+      "address": "1904 S Lamar Blvd, Austin",
+      "description": "Southeast Asian fusion \u2014 bold flavors, casual neighborhood spot",
+      "match_score": 0.79,
+      "match_reasons": [
+        "Southeast Asian cuisine bridges your Vietnamese preference",
+        "Bold, umami-forward flavors match your taste DNA"
+      ],
+      "bridge_message": "\ud83c\udf09 Your love of Vietnamese bold flavors extends naturally to Southeast Asian cuisine. Blue Apsara is the kind of neighborhood gem you'd discover and keep going back to."
+    }
+  ],
+  "anti_matches": {
+    "mode": "\ud83c\udfb2 Now for Something Completely Different",
+    "philosophy": "Your Taste DNA says you always go casual, savory, and independent. But you're traveling \u2014 why not break the pattern?",
+    "anti_matches": [
+      {
+        "name": "Uchi",
+        "category": "\ud83c\udf63 Fine Dining",
+        "address": "801 S Lamar Blvd, Austin",
+        "description": "James Beard award-winning Japanese farmhouse dining",
+        "anti_score": 0.92,
+        "pattern_broken": "fine-dining (you always pick casual)",
+        "why_try_it": "You said you don't do fine dining \u2014 but Uchi isn't stuffy. It's a converted bungalow with the same bold, umami flavors you love, just elevated. Your flavor DNA actually predicts you'd love their wagyu beef sashimi.",
+        "bridge_message": "\ud83c\udfb2 PLOT TWIST: You never pick fine dining, but Uchi is a James Beard winner in a converted house \u2014 zero pretension, maximum umami. Your bold-flavor profile says you'd be obsessed."
+      },
+      {
+        "name": "Franklin Barbecue",
+        "category": "\ud83d\udd25 BBQ",
+        "address": "900 E 11th St, Austin",
+        "description": "Legendary Texas BBQ \u2014 brisket, ribs, pulled pork. The line is the experience.",
+        "anti_score": 0.88,
+        "pattern_broken": "BBQ/smokehouse (not in your cuisine history at all)",
+        "why_try_it": "Zero BBQ in your transaction history \u2014 but your meat-forward, bold-flavor profile is basically a BBQ lover who hasn't discovered BBQ yet. Franklin's brisket might be your new religion.",
+        "bridge_message": "\ud83c\udfb2 PLOT TWIST: You've never bought BBQ, but your entire flavor profile screams 'brisket person in denial.' Franklin is a 3-hour line and worth every minute."
+      },
+      {
+        "name": "Uncommon Objects",
+        "category": "\ud83e\ude9e Antiques / Curiosities",
+        "address": "1512 S Congress Ave, Austin",
+        "description": "Massive curiosity shop \u2014 taxidermy, vintage signs, oddities, one-of-a-kind art, retro furniture",
+        "anti_score": 0.85,
+        "pattern_broken": "antiques/curiosities (you shop curated & modern, not eclectic & weird)",
+        "why_try_it": "Your shopping DNA is 'curated and design-forward' \u2014 Uncommon Objects is the opposite: chaotic, weird, and wonderful. But your treasure-hunting instinct from Wasteland means you'd thrive here.",
+        "bridge_message": "\ud83c\udfb2 PLOT TWIST: You like curated and minimal, but your treasure-hunting score is off the charts. Uncommon Objects is organized chaos \u2014 taxidermy next to vintage neon signs \u2014 and you'll leave with something you never knew you needed."
+      },
+      {
+        "name": "Peter Pan Mini-Golf",
+        "category": "\ud83c\udfaa Entertainment",
+        "address": "1207 Barton Springs Rd, Austin",
+        "description": "Iconic Austin mini-golf since 1948 \u2014 BYOB, neon-lit, gloriously weird",
+        "anti_score": 0.82,
+        "pattern_broken": "entertainment/activities (your profile is 100% food & shopping)",
+        "why_try_it": "Your entire Block history is eat \u2192 shop \u2192 repeat. But you're in Austin! Peter Pan is a 75-year-old neon mini-golf course where you BYOB. It's the kind of thing you'd never search for but always remember.",
+        "bridge_message": "\ud83c\udfb2 PLOT TWIST: Block Bridges noticed you ONLY eat and shop. Time to break the pattern. Peter Pan Mini-Golf is a 75-year-old Austin institution \u2014 BYOB, neon lights, and the most fun you'll have for $9."
+      },
+      {
+        "name": "Waterloo Records",
+        "category": "\ud83c\udfb5 Music / Vinyl",
+        "address": "600 N Lamar Blvd, Austin",
+        "description": "Legendary independent record store \u2014 vinyl, live in-stores, Austin music culture",
+        "anti_score": 0.78,
+        "pattern_broken": "music/vinyl (no record store purchases in your history)",
+        "why_try_it": "You're a bookstore person, not a record store person \u2014 but the browsing energy is identical. Same independent spirit, same staff-pick curation, same 'lose an afternoon' vibe. Plus, you're in the Live Music Capital of the World.",
+        "bridge_message": "\ud83c\udfb2 PLOT TWIST: You browse bookstores but never record stores. Waterloo Records has the EXACT same energy as Green Apple Books \u2014 independent, curated, staff picks \u2014 but for vinyl. You're in Austin. When in Rome."
+      }
+    ]
+  },
+  "neighborhood_matching": {
+    "home": {
+      "neighborhood": "Hayes Valley / SoMa",
+      "personality": "Eclectic urban village \u2014 diverse cuisines, independent shops, cafe culture, creative energy",
+      "signature_traits": [
+        "diverse-cuisines",
+        "walkable",
+        "independent-owned",
+        "cafe-culture",
+        "creative-class"
+      ]
+    },
+    "recommended_destinations": [
+      {
+        "neighborhood": "East Austin / East 6th",
+        "city": "Austin, TX",
+        "personality": "Creative food scene \u2014 diverse cuisines, food trucks, independent restaurants, local-first culture",
+        "match_score": 0.87,
+        "signature_traits": [
+          "diverse-cuisines",
+          "food-trucks",
+          "independent-owned",
+          "creative-class",
+          "emerging"
+        ],
+        "why_youll_love_it": "East Austin has the same independent, diverse food energy as Hayes Valley \u2014 but with a Texas twist. More food trucks, more BBQ influence, same creative spirit.",
+        "top_bridges": [
+          "Broken Rice",
+          "El Xolo Tacos",
+          "Blue Apsara"
+        ]
+      },
+      {
+        "neighborhood": "Downtown / 2nd Street District",
+        "city": "Austin, TX",
+        "personality": "Urban cafe culture \u2014 specialty coffee, European-inspired spots, walkable dining",
+        "match_score": 0.82,
+        "signature_traits": [
+          "cafe-culture",
+          "walkable",
+          "specialty-coffee",
+          "brunch-scene"
+        ],
+        "why_youll_love_it": "The 2nd Street District has that same walkable cafe-hopping energy you love in Hayes Valley. Caf\u00e9 Cr\u00e8me is here, and it'll feel like your SF morning routine.",
+        "top_bridges": [
+          "Caf\u00e9 Cr\u00e8me",
+          "Prana Caf\u00e9"
+        ]
+      },
+      {
+        "neighborhood": "South Congress (SoCo)",
+        "city": "Austin, TX",
+        "personality": "Iconic Austin strip \u2014 eclectic mix of food, music, and local shops",
+        "match_score": 0.78,
+        "signature_traits": [
+          "eclectic",
+          "walkable",
+          "music-influenced",
+          "tourist-friendly-but-authentic"
+        ],
+        "why_youll_love_it": "SoCo has the neighborhood pride and walkability you love, with Austin's signature music-meets-food culture layered on top.",
+        "top_bridges": [
+          "OneTaco"
+        ]
+      }
+    ]
+  },
+  "travel_suggestions": {
+    "based_on": "Your Taste DNA from San Francisco, CA",
+    "travel_suggestions": [
+      {
+        "city": "Austin, TX",
+        "match_score": 0.87,
+        "why": "Austin's food scene is a perfect bridge \u2014 your Mexican, Vietnamese, and cafe habits all have strong matches. Plus Austin's food truck culture means more discovery at your price point.",
+        "top_neighborhoods": [
+          "East Austin",
+          "Downtown / 2nd Street",
+          "South Congress"
+        ],
+        "bridge_count": 9,
+        "unique_discovery": "Austin's BBQ scene is something you haven't explored much \u2014 but your bold-flavor, meat-forward profile suggests you'd love it.",
+        "sample_bridges": {
+          "food": [
+            "Broken Rice (Vietnamese)",
+            "Caf\u00e9 Cr\u00e8me (French Cafe)",
+            "OneTaco (Mexican)",
+            "El Xolo Tacos (Mexican)"
+          ],
+          "retail": [
+            "BookPeople (Bookstore)",
+            "SFC Farmers Market",
+            "Parts & Labour (Design)",
+            "Blue Velvet (Vintage)"
+          ],
+          "anti_matches": [
+            "Franklin Barbecue (BBQ)",
+            "Uchi (Fine Dining)",
+            "Waterloo Records (Vinyl)"
+          ]
+        }
+      },
+      {
+        "city": "Chicago, IL",
+        "match_score": 0.85,
+        "why": "Chicago's neighborhood food culture mirrors your SF habits \u2014 incredible Vietnamese (Lotus Banh Mi), Mediterranean depth (Nesh), Japanese innovation (Yatai hand rolls), and a matcha scene that rivals yours.",
+        "top_neighborhoods": [
+          "Wicker Park / Bucktown",
+          "Logan Square",
+          "West Loop"
+        ],
+        "bridge_count": 7,
+        "unique_discovery": "Chicago's deep-dish pizza and Italian beef are iconic anti-matches for your profile \u2014 bold, indulgent, and nothing like your usual order.",
+        "sample_bridges": {
+          "food": [
+            "Lotus Banh Mi (Vietnamese banh mi & rice bowls)",
+            "Nesh Mediterranean (shawarma & falafel)",
+            "Yatai (Japanese hand rolls & ramen)",
+            "Matcha on Michigan (matcha cafe)"
+          ],
+          "retail": [
+            "Myopic Books (legendary indie bookstore)",
+            "Randolph Street Market (vintage & antiques)",
+            "Reckless Records (vinyl institution)"
+          ],
+          "anti_matches": [
+            "Lou Malnati's (deep-dish pizza \u2014 zero pizza in your history)",
+            "Portillo's (Italian beef \u2014 gloriously messy, totally not you)",
+            "Architectural boat tour (you only eat & shop \u2014 time to look UP)"
+          ]
+        }
+      },
+      {
+        "city": "St. Louis, MO",
+        "match_score": 0.79,
+        "why": "St. Louis is an underrated gem \u2014 Protagonist Cafe matches your morning ritual, Peacemaker has the bold seafood flavors you love, and the city's artisan food scene (Damn Fine Hand Pies, Goshen Coffee) hits your independent-local sweet spot.",
+        "top_neighborhoods": [
+          "Soulard",
+          "The Grove",
+          "Cherokee Street"
+        ],
+        "bridge_count": 5,
+        "unique_discovery": "St. Louis has a thriving Mexican street food scene on Cherokee Street that would feel like a Papito Hayes pilgrimage \u2014 plus toasted ravioli, a local invention you've never tried.",
+        "sample_bridges": {
+          "food": [
+            "Protagonist Cafe (specialty coffee)",
+            "Goshen Coffee Roasters (artisan roastery)",
+            "Peacemaker Lobster & Crab (bold seafood)",
+            "Damn Fine Hand Pies (artisan bakery)"
+          ],
+          "retail": [
+            "Left Bank Books (indie bookstore since 1969)",
+            "Cherokee Street flea markets (vintage treasure hunting)",
+            "Soulard Farmers Market (oldest west of Mississippi!)"
+          ],
+          "anti_matches": [
+            "Pappy's Smokehouse (legendary BBQ \u2014 your brisket-denial continues)",
+            "City Museum (a 10-story playground for adults \u2014 break the eat-shop cycle)",
+            "Anheuser-Busch Brewery (you've never bought a beer on Block \u2014 time to start)"
+          ]
+        }
+      },
+      {
+        "city": "Atlanta, GA",
+        "match_score": 0.82,
+        "why": "Atlanta's food scene is exploding \u2014 Urban Taco matches your Mexican habit, Afrocafe and Con Leche bring cafe culture with soul, and Ponce City Market is a food hall that matches your browsing-and-discovering energy perfectly.",
+        "top_neighborhoods": [
+          "Ponce City / Old Fourth Ward",
+          "East Atlanta Village",
+          "West End"
+        ],
+        "bridge_count": 6,
+        "unique_discovery": "Atlanta's soul food and Southern cooking are a massive blind spot in your taste DNA \u2014 but your love of bold, savory, comfort-forward flavors predicts you'd be obsessed.",
+        "sample_bridges": {
+          "food": [
+            "Urban Taco (Mexican street food)",
+            "Afrocafe (specialty coffee with soul)",
+            "Con Leche Coffee (Latin-inspired cafe)",
+            "Yatai (Japanese hand rolls)",
+            "Revolution Doughnuts (artisan bakery)"
+          ],
+          "retail": [
+            "A Cappella Books (legendary indie bookstore)",
+            "Ponce City Market (food hall + boutiques)",
+            "Paris on Ponce (vintage & antiques)"
+          ],
+          "anti_matches": [
+            "Fox Bros. Bar-B-Q (Southern BBQ \u2014 your denial deepens)",
+            "Buford Highway food crawl (30+ immigrant cuisines in 3 miles \u2014 sensory overload in the best way)",
+            "Clermont Lounge (Atlanta's most legendary dive bar \u2014 absolutely nothing like your usual vibe)"
+          ]
+        }
+      },
+      {
+        "city": "Louisville, KY",
+        "match_score": 0.76,
+        "why": "Louisville is a hidden gem \u2014 Taqueria Aguila has authentic tamales matching your Mexican love, Blak Koffee Cafe nails your morning ritual, and the NuLu district has the same independent-shop-walkable energy as Hayes Valley.",
+        "top_neighborhoods": [
+          "NuLu (East Market District)",
+          "Bardstown Road / Highlands",
+          "Butchertown"
+        ],
+        "bridge_count": 4,
+        "unique_discovery": "Louisville is bourbon country \u2014 zero whiskey purchases in your Block history, but your bold-flavor profile and love of artisan craft suggests a bourbon tasting would be revelatory.",
+        "sample_bridges": {
+          "food": [
+            "Taqueria Aguila (authentic tamales & Mexican)",
+            "Blak Koffee Cafe (specialty coffee)",
+            "Chica's Cantina (Latin street food)",
+            "Hurry for Curry (bold spiced cuisine)"
+          ],
+          "retail": [
+            "Carmichael's Bookstore (indie bookstore)",
+            "NuLu Farmers Market (local producers)",
+            "Nitty Gritty Vintage (curated vintage)"
+          ],
+          "anti_matches": [
+            "Bourbon Trail distillery tour (you've never bought whiskey \u2014 but your artisan-craft instinct says you'd love the process)",
+            "Hot Brown at The Brown Hotel (open-faced turkey sandwich \u2014 peak Southern comfort, zero overlap with your profile)",
+            "Louisville Slugger Museum (sports memorabilia \u2014 the ultimate anti-you, but genuinely fascinating)"
+          ]
+        }
+      }
+    ]
+  },
+  "impact_metrics": {
+    "merchant_impact": {
+      "new_customer_discovery": "Each Bridge recommendation that converts = a new customer who would NEVER have found that merchant",
+      "projected_incremental_visits": "If 5% of Cash App travelers use Bridges \u2192 ~2M new merchant visits/year",
+      "merchant_acquisition_pitch": "'Get discovered by travelers who already love places like yours' \u2014 powerful Square sales tool"
+    },
+    "user_impact": {
+      "decision_time_saved": "Avg traveler spends 23 min deciding where to eat. Bridges cuts that to <2 min.",
+      "satisfaction_lift": "Personalized recs based on actual behavior >> generic reviews (estimated 40% higher satisfaction)",
+      "ecosystem_stickiness": "Users who discover merchants through Bridges become multi-city ecosystem participants"
+    },
+    "block_impact": {
+      "new_gross_profit": "Premium discovery features, merchant promotion placements",
+      "cross_product_engagement": "Bridges connects Square (merchant) \u2194 Cash App (consumer) \u2194 Afterpay (purchase)",
+      "data_moat": "No competitor has both sides of the transaction across cities. This is unreplicable.",
+      "viral_potential": "'Block Bridges recommended this place and it was PERFECT' = organic growth"
+    },
+    "axes_alignment": {
+      "Y_neighborhoods": "Deepens cross-city network effects. Every Bridge = a new connection in Block's ecosystem graph.",
+      "X_autonomy": "Zero-effort personalization. No surveys, no setup. Your spending IS your profile.",
+      "Z_sovereignty": "Reduces dependence on Yelp/Google for merchant discovery. Block owns the recommendation layer."
+    }
+  }
+}

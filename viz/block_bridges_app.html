@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block Bridges</title>
+<style>
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Extlight"); font-weight: 200; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Light"); font-weight: 300; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Medium"); font-weight: 500; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Semibold"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Bold"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Black"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "Cash Sans"; src: local("Cash Sans Extblack"); font-weight: 900; font-style: normal; }
+
+:root {
+  --green: #00D632;
+  --green-dark: #00B52A;
+  --black: #000000;
+  --dark: #1C1C1E;
+  --gray1: #8E8E93;
+  --gray2: #AEAEB2;
+  --gray5: #E5E5EA;
+  --gray6: #F2F2F7;
+  --white: #FFFFFF;
+  --red: #FF3B30;
+  --orange: #FF9F0A;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "Cash Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--green);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px;
+}
+
+.phone {
+  width: 393px;
+  height: 852px;
+  background: #000;
+  border-radius: 47px;
+  padding: 11px;
+  box-shadow: 0 40px 120px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.1);
+  position: relative;
+}
+.screen {
+  background: var(--white);
+  border-radius: 39px;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+.screen::-webkit-scrollbar { display: none; }
+
+.status-bar {
+  height: 54px;
+  padding: 14px 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  z-index: 10;
+}
+.status-time { font-size: 16px; font-weight: 600; color: var(--black); }
+.status-icons { display: flex; gap: 5px; align-items: center; font-size: 13px; color: var(--black); }
+
+.dynamic-island {
+  width: 126px;
+  height: 37px;
+  background: #000;
+  border-radius: 20px;
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+.page-header {
+  padding: 4px 24px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.page-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--black);
+  letter-spacing: -0.5px;
+}
+.header-icons { display: flex; gap: 10px; align-items: center; }
+.icon-circle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.icon-smiley { background: var(--gray6); font-size: 18px; }
+.icon-profile {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white; font-size: 13px; font-weight: 700;
+}
+
+/* Search box */
+.search-box {
+  margin: 0 16px 16px;
+  background: var(--gray6);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-icon { font-size: 16px; color: var(--gray1); }
+.search-text { font-size: 16px; font-weight: 400; color: var(--gray1); }
+
+/* Green hero card */
+.hero-card {
+  margin: 0 16px 16px;
+  background: var(--green);
+  border-radius: 20px;
+  padding: 20px;
+  color: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,.12);
+  border-radius: 50%;
+}
+.hero-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  opacity: .5;
+}
+.hero-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 6px 0 3px;
+  letter-spacing: -.3px;
+}
+.hero-sub {
+  font-size: 13px;
+  font-weight: 400;
+  opacity: .65;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.hero-tag {
+  background: rgba(0,0,0,.08);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Merchant icon row */
+.merchant-row { padding: 0 16px; margin-bottom: 20px; }
+.merchant-scroll {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.merchant-scroll::-webkit-scrollbar { display: none; }
+.merchant-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.merchant-circle {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.mc-green { background: #D4F5DC; }
+.mc-yellow { background: #FFF3CD; }
+.mc-red { background: #FFD4D4; }
+.mc-blue { background: #D4E8FF; }
+.mc-purple { background: #E8D4FF; }
+.mc-teal { background: #D4F5F0; }
+.mc-orange { background: #FFE4CC; }
+.merchant-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dark);
+  max-width: 62px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Section headers */
+.section-header { padding: 0 24px; margin-bottom: 14px; }
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -.3px;
+}
+
+/* City cards */
+.city-list { padding: 0 16px; margin-bottom: 20px; }
+.city-card {
+  background: var(--white);
+  border: 1px solid var(--gray5);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.city-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.city-info { display: flex; align-items: center; gap: 12px; }
+.city-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--white);
+}
+.cd-green { background: var(--green); }
+.cd-blue { background: #007AFF; }
+.cd-orange { background: #FF6B35; }
+.cd-purple { background: #8B5CF6; }
+.cd-amber { background: #F59E0B; }
+.city-name { font-size: 16px; font-weight: 700; color: var(--black); }
+.city-hoods { font-size: 12px; color: var(--gray1); font-weight: 400; margin-top: 1px; }
+.match-score { font-size: 16px; font-weight: 700; color: var(--green); }
+.city-bridges { display: flex; gap: 6px; flex-wrap: wrap; }
+.bridge-pill {
+  background: var(--gray6);
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+/* Anti-match section */
+.anti-card {
+  margin: 0 16px 20px;
+  background: var(--dark);
+  border-radius: 16px;
+  padding: 16px;
+}
+.anti-header { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.anti-title { font-size: 16px; font-weight: 700; color: var(--white); }
+.anti-sub {
+  font-size: 12px;
+  color: var(--gray2);
+  margin-bottom: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.anti-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.anti-row:last-child { border-bottom: none; }
+.anti-left { display: flex; align-items: center; gap: 10px; }
+.anti-dot {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+}
+.anti-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.anti-city { font-size: 11px; color: var(--gray2); font-weight: 400; }
+.anti-why {
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 500;
+  max-width: 130px;
+  text-align: right;
+  line-height: 1.3;
+}
+
+/* Bottom nav - Cash App style */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  background: var(--white);
+  border-top: 1px solid var(--gray5);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0 28px;
+  z-index: 10;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.nav-amount { font-size: 15px; font-weight: 700; color: var(--gray1); }
+.nav-amount.active { color: var(--black); }
+.nav-dollar { font-size: 22px; font-weight: 800; color: var(--black); }
+.nav-clock { font-size: 20px; color: var(--gray1); position: relative; }
+.nav-badge {
+  position: absolute;
+  top: -4px; right: -8px;
+  width: 16px; height: 16px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--white);
+}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="dynamic-island"></div>
+<div class="screen">
+
+<div class="status-bar">
+  <div class="status-time">11:17</div>
+  <div class="status-icons">
+    <span>&#x25CF;&#x25CF;&#x25CF;&#x25CF;</span>
+    <span>&#x25B2;</span>
+  </div>
+</div>
+
+<div class="page-header">
+  <div class="page-title">bridges</div>
+  <div class="header-icons">
+    <div class="icon-circle icon-smiley">&#x263A;&#xFE0F;</div>
+    <div class="icon-circle icon-profile">BT</div>
+  </div>
+</div>
+
+<!-- Search Box -->
+<div class="search-box">
+  <span class="search-icon">&#x1F50D;</span>
+  <span class="search-text">Where ya going?</span>
+</div>
+
+<!-- Green Hero Card -->
+<div class="hero-card">
+  <div class="hero-label">your taste dna</div>
+  <div class="hero-title">hayes valley explorer</div>
+  <div class="hero-sub">47 visits &#x2022; 7 merchants &#x2022; San Francisco</div>
+  <div class="hero-tags">
+    <span class="hero-tag">Mexican</span>
+    <span class="hero-tag">Vietnamese</span>
+    <span class="hero-tag">French Cafe</span>
+    <span class="hero-tag">Indie Books</span>
+    <span class="hero-tag">Vintage</span>
+    <span class="hero-tag">Farmers Mkt</span>
+  </div>
+</div>
+
+<!-- Merchant Icons Row -->
+<div class="merchant-row">
+  <div class="merchant-scroll">
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-green">&#x1F32E;</div>
+      <div class="merchant-name">Papito</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-yellow">&#x2615;</div>
+      <div class="merchant-name">Caf&#233; Cr&#232;me</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-red">&#x1F35C;</div>
+      <div class="merchant-name">Broken Rice</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-blue">&#x1F4DA;</div>
+      <div class="merchant-name">Green Apple</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-purple">&#x1F381;</div>
+      <div class="merchant-name">Rare Device</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-teal">&#x1F33F;</div>
+      <div class="merchant-name">Farmers Mkt</div>
+    </div>
+    <div class="merchant-icon">
+      <div class="merchant-circle mc-orange">&#x1F457;</div>
+      <div class="merchant-name">Wasteland</div>
+    </div>
+  </div>
+</div>
+
+<!-- City Matches -->
+<div class="section-header">
+  <div class="section-title">bridges worth trying</div>
+</div>
+
+<div class="city-list">
+
+  <div class="city-card">
+    <div class="city-top">
+      <div class="city-info">
+        <div class="city-dot cd-green">A</div>
+        <div>
+          <div class="city-name">Austin, TX</div>
+          <div class="city-hoods">East Austin &#x2022; SoCo &#x2022; 2nd St</div>
+        </div>
+      </div>
+      <div class="match-score">87%</div>
+    </div>
+    <div class="city-bridges">
+      <span class="bridge-pill">&#x1F35C; Broken Rice</span>
+      <span class="bridge-pill">&#x1F32E; El Xolo</span>
+      <span class="bridge-pill">&#x2615; Caf&#233; Cr&#232;me</span>
+      <span class="bridge-pill">&#x1F4DA; BookPeople</span>
+      <span class="bridge-pill">&#x1F457; Blue Velvet</span>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="city-top">
+      <div class="city-info">
+        <div class="city-dot cd-blue">C</div>
+        <div>
+          <div class="city-name">Chicago, IL</div>
+          <div class="city-hoods">Wicker Park &#x2022; Logan Sq &#x2022; Pilsen</div>
+        </div>
+      </div>
+      <div class="match-score">85%</div>
+    </div>
+    <div class="city-bridges">
+      <span class="bridge-pill">&#x1F35C; Lotus Banh Mi</span>
+      <span class="bridge-pill">&#x1F959; Nesh Med</span>
+      <span class="bridge-pill">&#x1F375; Matcha on Mich</span>
+      <span class="bridge-pill">&#x1F4DA; Myopic Books</span>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="city-top">
+      <div class="city-info">
+        <div class="city-dot cd-orange">A</div>
+        <div>
+          <div class="city-name">Atlanta, GA</div>
+          <div class="city-hoods">East Atlanta &#x2022; L5P &#x2022; O4W</div>
+        </div>
+      </div>
+      <div class="match-score">82%</div>
+    </div>
+    <div class="city-bridges">
+      <span class="bridge-pill">&#x1F32E; Urban Taco</span>
+      <span class="bridge-pill">&#x1F363; Yatai</span>
+      <span class="bridge-pill">&#x2615; Con Leche</span>
+      <span class="bridge-pill">&#x1F4DA; A Cappella</span>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="city-top">
+      <div class="city-info">
+        <div class="city-dot cd-purple">S</div>
+        <div>
+          <div class="city-name">St. Louis, MO</div>
+          <div class="city-hoods">Cherokee St &#x2022; The Grove</div>
+        </div>
+      </div>
+      <div class="match-score">79%</div>
+    </div>
+    <div class="city-bridges">
+      <span class="bridge-pill">&#x2615; Protagonist</span>
+      <span class="bridge-pill">&#x1F967; Damn Fine Pies</span>
+      <span class="bridge-pill">&#x1F4DA; Left Bank Books</span>
+    </div>
+  </div>
+
+  <div class="city-card">
+    <div class="city-top">
+      <div class="city-info">
+        <div class="city-dot cd-amber">L</div>
+        <div>
+          <div class="city-name">Louisville, KY</div>
+          <div class="city-hoods">NuLu &#x2022; Highlands &#x2022; Germantown</div>
+        </div>
+      </div>
+      <div class="match-score">76%</div>
+    </div>
+    <div class="city-bridges">
+      <span class="bridge-pill">&#x1F32E; Taqueria Aguila</span>
+      <span class="bridge-pill">&#x2615; Blak Koffee</span>
+      <span class="bridge-pill">&#x1F4DA; Carmichael's</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Anti-Match Section -->
+<div class="section-header">
+  <div class="section-title">something different</div>
+</div>
+
+<div class="anti-card">
+  <div class="anti-header">
+    <span style="font-size:18px">&#x1F3B2;</span>
+    <div class="anti-title">break your pattern</div>
+  </div>
+  <div class="anti-sub">Things you'd never pick &#x2014; but your Taste DNA says you'd love.</div>
+
+  <div class="anti-row">
+    <div class="anti-left">
+      <div class="anti-dot">&#x1F525;</div>
+      <div>
+        <div class="anti-name">Franklin BBQ</div>
+        <div class="anti-city">Austin, TX</div>
+      </div>
+    </div>
+    <div class="anti-why">Zero BBQ in your history</div>
+  </div>
+
+  <div class="anti-row">
+    <div class="anti-left">
+      <div class="anti-dot">&#x1F363;</div>
+      <div>
+        <div class="anti-name">Uchi</div>
+        <div class="anti-city">Austin, TX</div>
+      </div>
+    </div>
+    <div class="anti-why">Fine dining? Not you. Until now.</div>
+  </div>
+
+  <div class="anti-row">
+    <div class="anti-left">
+      <div class="anti-dot">&#x1F355;</div>
+      <div>
+        <div class="anti-name">Lou Malnati's</div>
+        <div class="anti-city">Chicago, IL</div>
+      </div>
+    </div>
+    <div class="anti-why">Deep dish is your anti-type</div>
+  </div>
+
+  <div class="anti-row">
+    <div class="anti-left">
+      <div class="anti-dot">&#x1F3B3;</div>
+      <div>
+        <div class="anti-name">Peter Pan Mini-Golf</div>
+        <div class="anti-city">Austin, TX</div>
+      </div>
+    </div>
+    <div class="anti-why">Pure kitsch. Zero curation.</div>
+  </div>
+
+  <div class="anti-row">
+    <div class="anti-left">
+      <div class="anti-dot">&#x1F3B5;</div>
+      <div>
+        <div class="anti-name">Waterloo Records</div>
+        <div class="anti-city">Austin, TX</div>
+      </div>
+    </div>
+    <div class="anti-why">Mega-store vs your indie vibe</div>
+  </div>
+</div>
+
+<div style="height:12px"></div>
+
+<!-- Bottom Nav -->
+<div class="bottom-nav">
+  <div class="nav-item"><div class="nav-amount active">$2.2K</div></div>
+  <div class="nav-item"><div class="nav-dollar">$</div></div>
+  <div class="nav-item">
+    <div class="nav-clock">&#x1F552;<div class="nav-badge">1</div></div>
+  </div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

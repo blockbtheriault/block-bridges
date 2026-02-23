@@ -1,0 +1,6 @@
+.DS_Store
+*.pyc
+__pycache__/
+write_viz.py
+block_bridges_viz.html
+sample/
