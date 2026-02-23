@@ -74,7 +74,8 @@ block-bridges/
 python3 demo/block_bridges_demo.py
 
 # open the cash app-native visualization
-open viz/block_bridges_app.html
+# or view it live
+open https://blockcell.sqprod.co/sites/blockbtheriaultbridges/
 ```
 
 ## the visualization
